@@ -69,6 +69,18 @@ Implementing these assumptions within a dedicated workflow enabled a constrained
 
 This design philosophy also enabled tighter integration of pathogen-specific surveillance utilities, quality-control metrics, and operation in restricted or air-gapped public health computing environments.
 
+## Example Usage
+
+To verify installation and demonstrate end-to-end execution, CECRET includes a built-in `test` profile that analyzes public SARS-CoV-2 amplicon sequencing datasets (`SRR13957125`, `SRR13957170`, and `SRR13957177`) using the ARTIC V3 primer scheme:
+
+```bash
+nextflow run UPHL-BioNGS/Cecret -profile docker,test
+```
+
+Users may substitute `docker` with `singularity` or their local container manager. A successful execution completes without process errors and generates a standardized results directory (`cecret/` by default) containing 1) trimmed, depth-filtered FASTA consensus sequences for each sample in `consensus`, 2) primer-trimmed BAM and VCF files in `aligned/`, `ivar_trim/`, `bcftools/`, 3) per-sample lineage calls, clade classifications, wastewater/mixed-sample deconvolution estimates, and viral sequence annotations in `pangolin/`, `nextclade/`, `freyja/`, `vadr/`), and 4) tab-delimited summary table in `cecret_results.txt` and an interactive MultiQC HTML report at `multiqc/`.
+
+For the test dataset, a successful run produces `PASS` VADR annotations, >99% genome coverage at 1X depth, and expected SARS-CoV-2 lineage assignments (including `B.1.1.7` / Nextclade `20I` for `SRR13957177`) in `cecret_results.txt`.
+
 ## Software Design
 
 CECRET is implemented in Nextflow DSL2 [@DiTommaso:2017], enabling modular workflow composition, reproducible execution, and portability across local systems, high-performance computing clusters, and cloud environments. The workflow is organized into distinct subworkflows representing the major stages of viral amplicon consensus generation and downstream processing. Raw sequencing reads are preprocessed and quality-controlled using fastp [@Chen:2018] or SeqyClean [@Zhbannikov:2017] alongside FastQC [@Andrews:2010], with optional taxonomic profiling via Kraken2 [@Wood:2019]. Reads are aligned to a reference genome using BWA [@Li:2009; @Li:2013] or Minimap2 [@Li:2018], followed by primer trimming with iVar [@Grubaugh:2019] or samtools ampliconclip [@Danecek:2021]. Consensus sequences and variants are called using iVar [@Grubaugh:2019] and BCFTools [@Danecek:2021], while coverage and quality metrics are evaluated via SAMtools [@Danecek:2021] and ACI [@Young:ACI], then aggregated into a MultiQC [@Ewels:2016] report. For downstream characterization, lineage assignments and sequence annotations are performed using Pangolin [@OToole:2021], Nextclade [@Aksamentov:2021], Freyja [@Karthikeyan:2022], and VADR [@Schaffer:2020]. Finally, multiple sequence alignment, pairwise SNP distance matrices, phylogenetic trees, and interactive visual reports are generated using MAFFT [@Katoh:2013], snp-dists [@Seemann:snpdists], heatcluster [@BeckstromSternberg:heatcluster], IQ-TREE [@Nguyen:2015], phyTreeViz [@Moshi4:phytreeviz], and igv-reports [@igv-reports:2024].
