@@ -1,6 +1,6 @@
 process BCFTOOLS {
   tag           "${meta.id}"
-  container     'staphb/bcftools:1.24'
+  container     'staphb/bcftools:1.25'
   label         'process_single'
 
   input:
