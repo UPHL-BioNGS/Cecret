@@ -1,7 +1,7 @@
 process FREYJA {
   tag           "${meta.id}"
   label         "process_medium"
-  container     'staphb/freyja:2.0.7-SARS-CoV-2-11_16_2026-05-18-2026-11-16'
+  container     'staphb/freyja:2.0.7-SARS-CoV-2-11_30_2026-06-45-2026-11-30'
 
   input:
   tuple val(meta), file(bam), file(reference_genome)
@@ -51,7 +51,7 @@ process FREYJA {
 process FREYJA_AGGREGATE {
   tag        "Aggregating results from freyja"
   label      "process_single"
-  container  'staphb/freyja:2.0.7-SARS-CoV-2-11_16_2026-05-18-2026-11-16'
+  container  'staphb/freyja:2.0.7-SARS-CoV-2-11_30_2026-06-45-2026-11-30'
 
 
   input:

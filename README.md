@@ -204,6 +204,47 @@ A file summarizing all results is found in `'params.outdir'/cecret_results.csv` 
 
 Consensus sequences can be found in `'params.outdir'/consensus` and end with `*.consensus.fa`.
 
+## Quick Test with Example Output
+
+To verify your installation using the built-in test profile:
+
+```bash
+nextflow run UPHL-BioNGS/Cecret -profile docker,test
+```
+
+This requires an internet connection and access to the ENA. Replace docker with singularity/apptainer/podman depending on your container setup.
+
+### Expected Output
+
+When the test run completes, the primary summary file is written to `cecret/cecret_results.txt` (or `<outdir>/cecret_results.txt`). Key expected metrics for sample `SRR23040634` are shown below:
+
+| Metric | Expected Value |
+| :--- | :--- |
+| Sample ID | `SRR23040634` |
+| Top Organism | *Betacoronavirus pandemicum* (`99.29%`) |
+| Pangolin Lineage | `XBB.1` (`pass`) |
+| Scorpio Call | `Omicron (XBB.1-like)` (`0.88` support) |
+| Nextclade Clade | `22F` (`good`, score: `2.62`) |
+| Freyja Dominant Lineage | `XBB* (XBB.X)` (`98.6%`) |
+| VADR Status | `PASS` (model: `NC_045512`, alerts: `-`) |
+| Mean Depth / 1X Coverage | `25,462.5X` / `99.76%` |
+| Variants Identified | `104` |
+| Cecret Version | `v3.73.26335` |
+
+Minor floating-point differences in coverage, depth, or lineage/clade sub-calls may occur if newer Pangolin, Nextclade, or Freyja database containers are pulled at runtime.
+
+<details>
+<summary>Click to view full raw TSV output (`cecret_results.txt`)</summary>
+
+```tsv
+sample_id	sample	pangolin_lineage	nextclade_clade	vadr_p/f	fasta_line	fastqc_raw_reads_1	fastqc_raw_reads_2	num_N	num_total	top_organism	percent_reads_top_organism	%_human_reads	num_pos_100X	samtools_num_failed_amplicons	insert_size_after_trimming	bcftools_variants_identified	samtools_meandepth_after_trimming	samtools_per_1X_coverage_after_trimming	vadr_model	vadr_alerts	nextclade_clade_who	nextclade_qc.overallScore	nextclade_qc.overallStatus	pangolin_conflict	pangolin_ambiguity_score	pangolin_scorpio_call	pangolin_scorpio_support	pangolin_scorpio_conflict	pangolin_scorpio_notes	pangolin_version	pangolin_pangolin_version	pangolin_scorpio_version	pangolin_constellation_version	pangolin_is_designated	pangolin_qc_status	pangolin_qc_notes	pangolin_note	pango_aliasor_lineage	pango_aliasor_unaliased_lineage	freyja_summarized	Cecret version
+SRR23040634	SRR23040634	XBB.1	22F	PASS	SRR23040634	11131284.0		737	29875	Betacoronavirus pandemicum	99.29	0	29529	0	0.0	104	25462.5	99.7626	NC_045512	-		2.619602	good	0.0		Omicron (XBB.1-like)	0.88	0.0	scorpio call: Alt alleles 74; Ref alleles 0; Amb alleles 8; Oth alleles 2	PUSHER-v1.41	4.4	0.3.19	v0.1.12	False	pass	Ambiguous_content:0.04	Usher placements: XBB.1(1/1)	XBB.1	XBB.1	[('XBB* (XBB.X)'  0.9861098212722592)]	v3.73.26335
+```
+
+</details>
+
+Consensus fasta files will be in `cecret/consensus`.
+
 
 ## Full workflow
 
