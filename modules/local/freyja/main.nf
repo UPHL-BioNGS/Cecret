@@ -1,7 +1,7 @@
 process FREYJA {
   tag           "${meta.id}"
   label         "process_medium"
-  container     'staphb/freyja:2.0.7-SARS-CoV-2-11_30_2026-06-45-2026-11-30'
+  container     'staphb/freyja:2.0.8-SARS-CoV-2-12_25_2026-05-08-2026-12-28'
 
   input:
   tuple val(meta), file(bam), file(reference_genome)
@@ -51,7 +51,7 @@ process FREYJA {
 process FREYJA_AGGREGATE {
   tag        "Aggregating results from freyja"
   label      "process_single"
-  container  'staphb/freyja:2.0.7-SARS-CoV-2-11_30_2026-06-45-2026-11-30'
+  container  'staphb/freyja:2.0.8-SARS-CoV-2-12_25_2026-05-08-2026-12-28'
 
 
   input:
@@ -106,7 +106,7 @@ process FREYJA_AGGREGATE {
 process FREYJA_PATHOGEN {
   tag           "${meta.id}"
   label         "process_medium"
-  container     'staphb/freyja:2.0.7'
+  container     'staphb/freyja:2.0.8'
 
   input:
   tuple val(meta), file(bam), file(reference_genome), file(db)
@@ -159,7 +159,7 @@ process FREYJA_PATHOGEN {
 process FREYJA_UPDATE {
   tag           "Downloading Freyja Barcodes"
   label         "process_low"
-  container     'staphb/freyja:2.0.7'
+  container     'staphb/freyja:2.0.8'
 
   input:
   val pathogen
